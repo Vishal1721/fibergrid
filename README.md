@@ -1,46 +1,51 @@
 ### Fibergrid Infrastructure pvt ltd
 
-## First Customization — Automatic Material Estimation
-
 ## Overview
 
-### The Problem
-Calculating cable needs by hand for every network route takes too much time and often leads to mistakes. Simply tracking the total amount of cable needed doesn't show how much continuous cable is required for each individual route.
+## First Customization - Material Estimation
 
-### The Solution
-The network engineer maps out the network by creating **Network Nodes** (connection points) and **Network Links** (the routes between them) inside a single **Network Design**.
+### Problem
 
+Manually calculating the cable required for each network route takes
+time and may lead to errors.
+
+### Solution
+
+The Network Engineer creates Network Nodes and Network Links under a
+Network Design. The system calculates the material requirement based
+on the cable item and length of each link.
 
 ### Implementation
 
-- Network Engineer clicks Generate Material Estimate.
-- frm.call() triggers the server-side calculation.
-- Network Links are fetched and cable quantities are grouped by item.
-- The Material Estimate child table is automatically populated.
-- before_submit() validates the latest estimate.
-- Manager approves the design; on_submit() completes the Designing Task and updates the Project summary.
+- Network Engineer clicks **Generate Material Estimate**.
+- `frm.call()` triggers the server-side calculation.
+- Cable quantities are grouped by item using the Network Links.
+- The Material Estimate child table is populated automatically.
+- `before_submit()` validates the estimate.
+- `on_submit()` completes the Designing Task and updates the Project summary.
 - Task validation prevents completion without design approval.
 
+## Second Customization - Best-Fit Cable Allocation
 
-## Second Customization — Best-Fit Continuous Cable Allocation
+### Problem
 
-### Continuous Cable Batch Selection
+ERPNext maintains cable stock and batch quantities, but FiberGrid
+requires a single continuous cable for each network route. Combining
+smaller batches cannot meet this requirement.
 
-#### The Problem
-While ERPNext tracks total cable stock and batches, it does not enforce picking a single, uninterrupted piece of cable. For a network route that requires one continuous length, joining smaller leftover cable pieces together is not acceptable.
+### Solution
 
-#### The Solution
-On an approved **Network Link**, the warehouse operator simply clicks **Issue Cable**. 
-
-* **Smart batch matching:** The system checks available cable batches in the item's warehouse.
-* **Minimal waste:** It automatically selects the smallest single batch that is long enough to cover the entire route without cutting or splicing.
+The warehouse operator clicks **Issue Cable** on the Network Link.
+The system selects the smallest available batch that is long enough
+for the route.
 
 ### Implementation
 
--- get_batch_qty() retrieves available cable batch quantities.
-- best_fit_batch() selects the smallest sufficient batch — O(n) time complexity.
-- Network Link locking prevents duplicate Stock Entry creation.
-- Batch locking prevents competing draft cable allocations through the custom API.
-- The system automatically creates a draft Stock Entry.
-- Socket.IO notifies operators and removes the Issue Cable button after transaction commit.
-- The warehouse operator submits the Stock Entry, and ERPNext validates and updates the stock.
+- `get_batch_qty()` retrieves available batch quantities.
+- `best_fit_batch()` selects the smallest sufficient batch in O(n) time.
+- Network Link locking helps prevent duplicate Stock Entry creation.
+- Batch locking protects against competing draft allocations through the custom API.
+- A draft Stock Entry is created with the selected batch.
+- Socket.IO notifies operators viewing the link after the transaction commits.
+- The warehouse operator submits the Stock Entry, and ERPNext validates
+  and updates the stock.
