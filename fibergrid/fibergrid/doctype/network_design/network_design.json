@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "NET-DSGN-.####",
+ "creation": "2026-12-26 17:16:27.453363",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_3x5g",
+  "amended_from",
+  "project",
+  "design_name",
+  "design_date",
+  "network_engineer",
+  "designing_task",
+  "total_cable_length",
+  "total_network_links",
+  "revision_number",
+  "previous_design",
+  "material_estimate"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_3x5g",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Network Design",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1
+  },
+  {
+   "fieldname": "design_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Design Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "design_date",
+   "fieldtype": "Date",
+   "label": "Design Date"
+  },
+  {
+   "fieldname": "network_engineer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Network Engineer",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_cable_length",
+   "fieldtype": "Float",
+   "label": "Total Cable Length",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_network_links",
+   "fieldtype": "Int",
+   "label": "Total Network Links",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "revision_number",
+   "fieldtype": "Int",
+   "label": "Revision Number"
+  },
+  {
+   "fieldname": "previous_design",
+   "fieldtype": "Link",
+   "label": "Previous Design",
+   "options": "Network Design"
+  },
+  {
+   "depends_on": "eval:doc.project",
+   "fieldname": "designing_task",
+   "fieldtype": "Link",
+   "label": "Designing Task",
+   "options": "Task",
+   "reqd": 1
+  },
+  {
+   "fieldname": "material_estimate",
+   "fieldtype": "Table",
+   "label": "Material Estimate",
+   "options": "Material Estimate Item"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [
+  {
+   "link_doctype": "Network Link",
+   "link_fieldname": "network_design"
+  }
+ ],
+ "modified": "2026-12-30 10:16:00.026996",
+ "modified_by": "Administrator",
+ "module": "Fibergrid",
+ "name": "Network Design",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

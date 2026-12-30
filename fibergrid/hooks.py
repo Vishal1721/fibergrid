@@ -5,6 +5,18 @@ app_description = "Fibergrid installation"
 app_email = "vishalramesh1721@gmail.com"
 app_license = "mit"
 
+doc_events = {
+    "Task": {
+        "validate": "fibergrid.utils.task.validate_design_completion"
+    },
+    "Item": {
+        "on_update": "fibergrid.utils.cache.refresh_item_cache"
+    }
+}
+
+app_include_js = "/assets/grid_app/js/realtime.js"
+
+
 # Apps
 # ------------------
 
