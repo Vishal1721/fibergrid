@@ -13,13 +13,13 @@ The network engineer maps out the network by creating **Network Nodes** (connect
 
 ### Implementation
 
-- Network Engineer clicks **Generate Material Estimate** on a saved draft Network Design.
-- The client script calls the document controller using `frm.call()`.
-- `get_project_links()` retrieves the relevant links in one query; `calculate_materials()` aggregates quantities by item.
-- The Material Estimate Item child table is rebuilt without duplicating rows.
-- `before_submit()` compares the stored estimate with the latest item totals, link count and total length. A mismatch blocks approval.
-- The authorized manager submits the Network Design. `on_submit()` completes the linked Designing Task and updates the Project summary.
-- A Task validation hook prevents manual completion of the designing task without a submitted Network Design.
+- Network Engineer clicks Generate Material Estimate.
+- frm.call() triggers the server-side calculation.
+- Network Links are fetched and cable quantities are grouped by item.
+- The Material Estimate child table is automatically populated.
+- before_submit() validates the latest estimate.
+- Manager approves the design; on_submit() completes the Designing Task and updates the Project summary.
+- Task validation prevents completion without design approval.
 
 
 ## Second Customization — Best-Fit Continuous Cable Allocation
@@ -37,10 +37,10 @@ On an approved **Network Link**, the warehouse operator simply clicks **Issue Ca
 
 ### Implementation
 
-- `get_batch_qty()` retrieves batch quantities from ERPNext.
-- `select_best_batch()` uses a single-pass search: O(n) time and O(1) auxiliary search space, excluding the fetched batch list.
-- A Network Link row lock helps prevent simultaneous duplicate issue creation for the same link.
-- A Batch row lock and a locking check for existing draft Stock Entry Detail rows protect against competing allocations through the custom API.
-- The system creates a draft standard ERPNext Stock Entry with the project, Network Link, warehouse, item, batch and quantity references.
-- `frappe.publish_realtime()` sends the `cable_allocated` event after the database transaction commits. A client listener can notify operators viewing the same link and remove the generation button.
-- The warehouse operator verifies and submits the Stock Entry. ERPNext performs its standard stock validation and stock posting on submission.
+-- get_batch_qty() retrieves available cable batch quantities.
+- best_fit_batch() selects the smallest sufficient batch — O(n) time complexity.
+- Network Link locking prevents duplicate Stock Entry creation.
+- Batch locking prevents competing draft cable allocations through the custom API.
+- The system automatically creates a draft Stock Entry.
+- Socket.IO notifies operators and removes the Issue Cable button after transaction commit.
+- The warehouse operator submits the Stock Entry, and ERPNext validates and updates the stock.

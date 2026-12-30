@@ -16,7 +16,6 @@ doc_events = {
 
 app_include_js = "/assets/grid_app/js/realtime.js"
 
-
 # Apps
 # ------------------
 
